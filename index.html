@@ -214,6 +214,12 @@
   .install .note { margin-top: 14px; font-size: 1rem; color: var(--muted); }
   .cmd { display: flex; gap: 10px; align-items: center; margin-top: 16px; background: var(--ink); border-radius: 14px; padding: 10px 10px 10px 16px; }
   .cmd code { flex: 1; background: none; color: #fff; overflow-x: auto; white-space: nowrap; padding: 4px 0; font-size: .875rem; }
+  dialog#steps { max-width: 560px; width: calc(100% - 32px); border: 0; border-radius: 22px; padding: 30px 30px 26px; color: var(--ink); background: var(--paper); box-shadow: 0 30px 80px rgba(26, 18, 64, .35); }
+  dialog#steps::backdrop { background: rgba(26, 18, 64, .55); }
+  dialog#steps h2 { font-size: 1.5rem; margin: 0 0 10px; }
+  dialog#steps ol { padding-left: 1.3em; display: grid; gap: 10px; margin: 16px 0; }
+  dialog#steps .note { color: var(--muted); font-size: 1rem; }
+  dialog#steps form { margin-top: 18px; text-align: right; }
   .cmd .button { background: var(--violet); padding: 10px 16px; font-size: .9375rem; flex: none; }
   .floating-pane small a { color: var(--violet); }
   @media (max-width: 900px) { .install { grid-template-columns: 1fr; } .install > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 28px; } }
@@ -303,7 +309,7 @@
         </h1>
         <div class="floating-pane" id="download">
           <img src="assets/icon-256.png" alt="Paneless app icon" width="56" height="56">
-          <a class="button" href="downloads/Paneless.dmg" download>
+          <a class="button" href="downloads/Paneless.zip" download data-steps>
             <svg aria-hidden="true"><use href="#download"/></svg>Download for Mac
           </a>
           <small>Free for 14 days, then $25 once. For Macs with Apple Silicon (M1 or later) running macOS 14 or later. <a href="#install">First time opening it?</a></small>
@@ -436,21 +442,21 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="install-title">Installing Paneless</h2>
-        <p>Paneless isn't notarized by Apple yet (that needs a paid developer account), so macOS asks you to confirm the first time you open it. The app is the same either way. Pick one of these.</p>
+        <p>Paneless isn't notarized by Apple yet, so the first time you open it macOS warns that it couldn't check it for malware. That warning appears for every app from a developer outside Apple's paid programme. Here's how to open it, once.</p>
       </div>
       <div class="install">
         <div>
           <h3>With the download</h3>
           <ol>
-            <li>Open <b>Paneless.dmg</b> and drag Paneless into Applications.</li>
-            <li>Double-click Paneless. When macOS says it can't verify the developer, click <b>Done</b>.</li>
-            <li>Open <b>System Settings ▸ Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next to Paneless, then confirm.</li>
+            <li>Open <b>Paneless.zip</b> in your Downloads (Safari unzips it for you) and drag <b>Paneless</b> into <b>Applications</b>.</li>
+            <li>Double-click Paneless. macOS says <b>"Paneless" Not Opened</b> because Apple couldn't verify it. Click <b>Done</b>, not Move to Trash.</li>
+            <li>Open <b>System Settings ▸ Privacy &amp; Security</b>, scroll down to <b>Security</b>, and click <b>Open Anyway</b> next to "Paneless was blocked". Enter your Mac password, then click <b>Open</b>.</li>
           </ol>
-          <p class="note">You only do this once.</p>
+          <p class="note">You only do this once. If you downloaded the older <b>Paneless.dmg</b> and macOS blocked it, do step 3 for the disk image, open it, and then do steps 2 and 3 again for the app.</p>
         </div>
         <div>
-          <h3>With one Terminal command</h3>
-          <p>Open Terminal and paste this. It downloads the same app into Applications and opens it, with no warning to click through.</p>
+          <h3>With one Terminal command (no warning)</h3>
+          <p>Open <b>Terminal</b> (press ⌘ Space and type Terminal) and paste this. It installs the same app into Applications and opens it, and macOS shows no warning.</p>
           <div class="cmd">
             <code id="install-cmd">curl -fsSL https://abdullah890n1-byte.github.io/paneless/install.sh | bash</code>
             <button class="button" id="copy-cmd" type="button">Copy</button>
@@ -499,7 +505,7 @@
     <div class="wrap">
       <img src="assets/icon-256.png" alt="" width="96" height="96">
       <h2 id="closing-title">Your Windows library, on your Mac.</h2>
-      <a class="button" href="downloads/Paneless.dmg" download><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+      <a class="button" href="downloads/Paneless.zip" download data-steps><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
       <small>Free for 14 days, then $25 once. Apple Silicon, macOS 14 or later. <a href="#install" style="color:#fff">Install help</a></small>
     </div>
   </section>
@@ -512,7 +518,27 @@
   </div>
 </footer>
 
+<dialog id="steps" aria-labelledby="steps-title">
+  <h2 id="steps-title">Your download has started</h2>
+  <p>The first time you open Paneless, macOS will warn that it couldn't verify it. That's expected. Here's what to do:</p>
+  <ol>
+    <li>Open <b>Paneless.zip</b> in your Downloads (Safari unzips it for you) and drag <b>Paneless</b> into <b>Applications</b>.</li>
+    <li>Double-click Paneless. macOS says <b>"Paneless" Not Opened</b> because Apple couldn't verify it. Click <b>Done</b>, not Move to Trash.</li>
+    <li>Open <b>System Settings ▸ Privacy &amp; Security</b>, scroll down to <b>Security</b>, and click <b>Open Anyway</b> next to "Paneless was blocked". Enter your Mac password, then click <b>Open</b>.</li>
+  </ol>
+  <p class="note">Rather skip the warning? <a href="#install" data-close>Install with one Terminal command</a> instead.</p>
+  <form method="dialog"><button class="button" type="submit">Got it</button></form>
+</dialog>
+
 <script>
+  // After a download starts, show what to do about macOS's first-launch warning.
+  const stepsDialog = document.getElementById('steps');
+  document.querySelectorAll('a[data-steps]').forEach(a => a.addEventListener('click', () => {
+    setTimeout(() => stepsDialog.showModal(), 300);
+  }));
+  stepsDialog.querySelector('[data-close]').addEventListener('click', () => stepsDialog.close());
+  stepsDialog.addEventListener('click', e => { if (e.target === stepsDialog) stepsDialog.close(); });
+
   // Demo of the Doctor's Apply & Relaunch flow.
   const apply = document.getElementById('apply');
   const status = document.getElementById('doctor-status');
