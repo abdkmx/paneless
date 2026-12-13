@@ -1,13 +1,13 @@
 #!/bin/bash
 # Installs Paneless into /Applications.
-# Usage: curl -fsSL https://abdullah890n1-byte.github.io/paneless/install.sh | bash
+# Usage: curl -fsSL https://abdkmx.github.io/paneless/install.sh | bash
 #
 # What it does: downloads Paneless.dmg from the Paneless website, copies Paneless.app
 # into /Applications, and unmounts the disk image. Files downloaded with curl aren't
 # flagged by macOS, so Paneless opens without the "unverified developer" warning.
 set -euo pipefail
 
-URL="https://abdullah890n1-byte.github.io/paneless/downloads/Paneless.dmg"
+URL="https://abdkmx.github.io/paneless/downloads/Paneless.dmg"
 
 if [[ "$(uname -m)" != "arm64" ]]; then
   echo "Paneless needs a Mac with Apple Silicon (M1 or later)." >&2
