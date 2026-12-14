@@ -74,6 +74,11 @@
   .nav nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
   .nav .button { background: #fff; color: var(--ink); padding: 10px 16px; font-size: .9375rem; }
   .nav .button:hover { background: var(--glass); }
+  .nav .button.contact, .closing .button.contact { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.75); }
+  .nav .button.contact:hover, .closing .button.contact:hover { background: rgba(255,255,255,.12); }
+  .nav .button.contact { margin-left: 0; }
+  .nav .button { white-space: nowrap; }
+  footer a { color: inherit; }
 
   /* ---------- Hero: the logo, enlarged ---------- */
   .hero { background: var(--violet); color: #fff; padding: clamp(40px, 7vw, 96px) 0 clamp(64px, 8vw, 112px); overflow: hidden; }
@@ -249,6 +254,8 @@
   @media (max-width: 900px) {
     .nav nav { display: none; }
     .nav .button { margin-left: auto; }
+    .nav .button.contact { margin-left: auto; }
+    .nav .button.contact + .button { margin-left: 0; }
     .window-stage { padding: 0; }
     .floating-pane { position: relative; margin: -36px 0 0 auto; width: min(320px, 88%); transform: rotate(4deg); animation-name: lift-small; }
     @keyframes lift-small { from { transform: translateY(40px) rotate(0); } to { transform: rotate(4deg); } }
@@ -264,6 +271,9 @@
     .wrap { width: min(1160px, 100% - 32px); }
     .steps { grid-template-columns: 1fr; }
     .pane { min-height: 96px; }
+    .nav .wrap { gap: 12px; }
+    .brand { font-size: 1.0625rem; }
+    .nav .button { padding: 8px 12px; font-size: .875rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -293,6 +303,7 @@
       <a href="#install">Install</a>
       <a href="#faq">Questions</a>
     </nav>
+    <a class="button contact" href="mailto:storyteller4348@gmail.com?subject=Paneless%20help">Contact us</a>
     <a class="button" href="#download">Download</a>
   </div>
 </header>
@@ -506,6 +517,7 @@
       <img src="assets/icon-256.png" alt="" width="96" height="96">
       <h2 id="closing-title">Your Windows library, on your Mac.</h2>
       <a class="button" href="downloads/Paneless.zip" download data-steps><svg aria-hidden="true"><use href="#download"/></svg>Download for Mac</a>
+      <a class="button contact" href="mailto:storyteller4348@gmail.com?subject=Paneless%20help">Contact us for help</a>
       <small>Free for 14 days, then $25 once. Apple Silicon, macOS 14 or later. <a href="#install" style="color:#fff">Install help</a></small>
     </div>
   </section>
@@ -514,6 +526,7 @@
 <footer>
   <div class="wrap">
     <span>Paneless. Windows, without the pain.</span>
+    <span>Need help? <a href="mailto:storyteller4348@gmail.com?subject=Paneless%20help">storyteller4348@gmail.com</a></span>
     <span>Not affiliated with Microsoft, Apple or Valve. Windows is a trademark of Microsoft Corporation.</span>
   </div>
 </footer>
