@@ -5,6 +5,7 @@
 # What it does: downloads Paneless.dmg from the Paneless website, copies Paneless.app
 # into /Applications, and unmounts the disk image. Files downloaded with curl aren't
 # flagged by macOS, so Paneless opens without the "unverified developer" warning.
+# At the end it adds one to Paneless's install total. Nothing about you or your Mac is stored.
 set -euo pipefail
 
 URL="https://abdkmx.github.io/paneless/downloads/Paneless.dmg"
@@ -31,3 +32,5 @@ cp -R "$TMP/mnt/Paneless.app" /Applications/
 
 echo "Done. Opening Paneless…"
 open /Applications/Paneless.app
+
+curl -fsS -m 5 -X POST https://paneless-downloads.paneless-server.workers.dev/script >/dev/null 2>&1 || true

@@ -567,7 +567,16 @@
   const stepsDialog = document.getElementById('steps');
   document.querySelectorAll('a[data-steps]').forEach(a => a.addEventListener('click', () => {
     setTimeout(() => stepsDialog.showModal(), 300);
+    countDownload();
   }));
+  // Adds one to today's download total. Nothing about the visitor is stored, and the download
+  // itself doesn't wait for it.
+  let counted = false;
+  function countDownload() {
+    if (counted) return;
+    counted = true;
+    try { navigator.sendBeacon('https://paneless-downloads.paneless-server.workers.dev/web'); } catch {}
+  }
   stepsDialog.querySelector('[data-close]').addEventListener('click', () => stepsDialog.close());
   stepsDialog.addEventListener('click', e => { if (e.target === stepsDialog) stepsDialog.close(); });
 
