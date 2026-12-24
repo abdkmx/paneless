@@ -229,7 +229,7 @@
   dialog#steps form { margin-top: 18px; text-align: right; }
   .cmd .button { background: var(--violet); padding: 10px 16px; font-size: .9375rem; flex: none; }
   .floating-pane small a { color: var(--violet); }
-  @media (max-width: 900px) { .install { grid-template-columns: 1fr; } .install > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 28px; } }
+  @media (max-width: 900px) { .install { grid-template-columns: minmax(0, 1fr); } .install > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 28px; } }
 
   /* FAQ */
   .faq { max-width: 46rem; }
@@ -264,7 +264,7 @@
     .hero-copy { grid-template-columns: 1fr; }
     .runs { grid-template-columns: 1fr; }
     .runs > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
-    .doctor-grid { grid-template-columns: 1fr; }
+    .doctor-grid { grid-template-columns: minmax(0, 1fr); }
     .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .features { grid-template-columns: 1fr; }
   }
@@ -273,9 +273,16 @@
     .wrap { width: min(1160px, 100% - 32px); }
     .steps { grid-template-columns: 1fr; }
     .pane { min-height: 96px; }
+    .floating-pane { margin-top: 18px; }
     .nav .wrap { gap: 12px; }
     .brand { font-size: 1.0625rem; }
     .nav .button { padding: 8px 12px; font-size: .875rem; }
+  }
+  @media (max-width: 360px) {
+    .nav .wrap { gap: 8px; }
+    .brand { gap: 6px; }
+    .brand img { width: 28px; height: 28px; }
+    .nav .button { padding: 8px 9px; font-size: .8125rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
