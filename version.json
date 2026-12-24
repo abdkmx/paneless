@@ -1,12 +1,9 @@
 {
-  "version": "0.2.0",
-  "build": 2,
-  "released": 1798142506,
-  "sha256": "7b05449c5e87205927817908b8520811214c4a66ff3b55ec1823cb83cd6eb2be",
+  "version": "0.2.1",
+  "build": 3,
+  "released": 1798144285,
+  "sha256": "4b3ccc22406777b640c7c515bbc6ac7e71c2bbc51e53677b0d375a31523e9347",
   "notes": [
-    "One-button setup: Paneless gets everything it needs and opens Steam for you.",
-    "Fixed: on Macs without Apple's Rosetta, nothing would run. Paneless now installs it.",
-    "Report a Problem: contact us from the app, with the details we need to help.",
-    "Updates: Paneless tells you about new versions and installs them in one click."
+    "Fixed: after a crash, a hidden Windows helper could keep running and use your Mac's processor. Paneless now finds and closes it."
   ]
 }
