@@ -1,11 +1,11 @@
 {
-  "version": "0.2.2",
-  "build": 4,
-  "released": 1798147331,
-  "sha256": "0803a6c2e337a221ab30fd1d8e47272411f5332c2311216b0b7389a4ebe1ece1",
+  "version": "0.2.3",
+  "build": 5,
+  "released": 1798197776,
+  "sha256": "6dd356ddae3e3302afc5bdcd523253027f206a41688ccd7481db72d71e65173c",
   "notes": [
-    "New: if a setting is slowing your games down, Paneless tells you and fixes it with one click.",
-    "Paneless now warns you when your Mac's Low Power Mode is slowing games down.",
-    "Paneless now asks macOS not to slow it down while a Windows program is running."
+    "Fixed: if your Mac's clock was ever set too far ahead, Paneless could stay locked even after you corrected it.",
+    "Security: other programs can no longer load their own code into Paneless.",
+    "More reliable trial and licence checks. Your games, trial and licence stay as they are."
   ]
 }
