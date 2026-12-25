@@ -5,9 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paneless: Windows games and apps on your Mac</title>
 <meta name="claude:search" content="Landing page for Paneless, a Mac app that runs Windows games and apps on Apple Silicon. A violet hero shows the headline inside a window whose top-right pane floats away holding the download button. Sections cover what runs and what cannot, an interactive demo of the built-in Doctor that diagnoses crash logs, setup steps, features and questions. Similar to a product site for CrossOver or Whisky.">
-<meta name="description" content="Paneless runs Windows games and apps on Apple Silicon Macs. Install Steam in one click, and when something breaks, the built-in Doctor explains why and fixes it.">
+<meta name="description" content="Run Windows games and any .exe on Apple Silicon Macs (macOS 14+). One-click Steam, Epic, GOG, Battle.net, EA and Ubisoft, plus a Doctor for crashes.">
 <meta property="og:title" content="Paneless: Windows, without the pain">
-<meta property="og:description" content="Run Windows games and apps on Apple Silicon Macs. Free for 14 days, then $25 once.">
+<meta property="og:description" content="Run Windows games and any .exe on Apple Silicon Macs. One-click Steam, Epic, GOG and more. Free for 14 days, then $25 once.">
+<meta property="og:url" content="https://abdkmx.github.io/paneless/">
+<link rel="canonical" href="https://abdkmx.github.io/paneless/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Paneless",
+ "description": "Paneless is a Mac app that runs Windows games and apps on Apple Silicon Macs, using Wine and Apple's Game Porting Toolkit.",
+ "url": "https://abdkmx.github.io/paneless/",
+ "image": "https://abdkmx.github.io/paneless/assets/icon-256.png",
+ "applicationCategory": "UtilitiesApplication",
+ "operatingSystem": "macOS 14 or later",
+ "softwareRequirements": "Mac with Apple Silicon (M1 or later)",
+ "downloadUrl": "https://abdkmx.github.io/paneless/downloads/Paneless.zip",
+ "featureList": [
+  "One-click install of Steam, Epic Games, GOG Galaxy, Battle.net, EA app and Ubisoft Connect",
+  "Runs Windows .exe and .msi files",
+  "Doctor reads crash logs, suggests fixes and applies the ones you choose",
+  "DirectX 11 and 12 through Apple's Game Porting Toolkit",
+  "Game libraries on external drives",
+  "14-day free trial"
+ ],
+ "offers": [
+  {
+   "@type": "Offer",
+   "name": "Paneless",
+   "price": "25",
+   "priceCurrency": "USD",
+   "description": "One-time payment after a 14-day free trial, with one year of new versions",
+   "url": "https://abdulwave061.gumroad.com/l/paneless"
+  },
+  {
+   "@type": "Offer",
+   "name": "Paneless Lifetime",
+   "price": "99",
+   "priceCurrency": "USD",
+   "description": "One-time payment, with every future version",
+   "url": "https://abdulwave061.gumroad.com/l/paneless-lifetime"
+  }
+ ]
+}
+</script>
 <meta property="og:image" content="assets/og-image.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -336,7 +378,7 @@
         </div>
       </div>
       <div class="hero-copy">
-        <p class="lede">Paneless runs Windows games and apps on your Mac. Install Steam in one click, drop in any <code>.exe</code>, and when something won't start, the built-in Doctor tells you why and fixes it.</p>
+        <p class="lede">Paneless runs Windows games and apps on your Mac. Install Steam, Epic, GOG and more in one click, or drop in any <code>.exe</code>. When something won't start, the built-in Doctor tells you why and suggests a fix you can apply in one click.</p>
         <a class="text-link" href="#runs">See what runs</a>
       </div>
     </div>
@@ -353,8 +395,8 @@
           <h3><svg class="glyph" style="color:var(--violet)"><use href="#pane-glyph"/></svg>Built for</h3>
           <ul>
             <li>DirectX 11 and 12 games, through Apple's Game Porting Toolkit</li>
-            <li>Steam, GOG Galaxy, EA app, Epic, Battle.net and Ubisoft Connect, installed in one click</li>
-            <li>Everyday Windows apps and utilities</li>
+            <li>Six game stores, each installed in one click: Steam, Epic Games, GOG Galaxy, Battle.net, EA app and Ubisoft Connect</li>
+            <li>Any <code>.exe</code> or <code>.msi</code> you already have, from games to everyday Windows apps</li>
           </ul>
         </div>
         <div>
@@ -450,7 +492,7 @@
       </div>
       <dl class="features">
         <div><svg class="glyph" style="color:var(--violet)"><use href="#pane-glyph"/></svg><dt>Runtimes in one click</dt><dd>Visual C++, .NET 8, .NET Framework 4.8, DirectX extras, DXVK and core fonts.</dd></div>
-        <div><svg class="glyph" style="color:var(--violet)"><use href="#pane-glyph"/></svg><dt>Gaming settings</dt><dd>MSync, AVX for Rosetta, Retina mode, DirectX ray tracing and the Metal performance HUD.</dd></div>
+        <div><svg class="glyph" style="color:var(--violet)"><use href="#pane-glyph"/></svg><dt>Gaming settings</dt><dd>ESync, AVX for Rosetta, Retina mode, DirectX ray tracing and the Metal performance HUD.</dd></div>
         <div><svg class="glyph" style="color:var(--violet)"><use href="#pane-glyph"/></svg><dt>Mac launchers</dt><dd>Put any Windows game in your Dock, Launchpad or Spotlight like a native app.</dd></div>
         <div><svg class="glyph" style="color:var(--violet)"><use href="#pane-glyph"/></svg><dt>Back up and share bottles</dt><dd>Duplicate a bottle instantly, or export it to a single file and import it on another Mac.</dd></div>
         <div><svg class="glyph" style="color:var(--violet)"><use href="#pane-glyph"/></svg><dt>Open With Paneless</dt><dd>Double-click a <code>.exe</code> or <code>.msi</code> in Finder and choose which bottle runs it.</dd></div>
@@ -519,8 +561,16 @@
           <p>Usually not. Games with kernel-level anti-cheat refuse to run under Wine on any Mac. Many single-player games and games without that kind of anti-cheat run well.</p>
         </details>
         <details>
+          <summary>Which game stores can I use?</summary>
+          <p>Steam, Epic Games, GOG Galaxy, Battle.net, EA app and Ubisoft Connect. Each one installs in one click from <b>Install Software</b>. If your game came from somewhere else, drag its <code>.exe</code> or installer onto the window.</p>
+        </details>
+        <details>
+          <summary>There are free apps for this. Why pay for Paneless?</summary>
+          <p>Free, open-source apps can run Windows games on a Mac too, and for some people they're enough. With Paneless you get six game stores in one click, everyday Windows apps as well as games, a Doctor that reads the crash log and suggests a fix, and someone to email when you're stuck. Try it with your own games for 14 days, and only pay if it works for you.</p>
+        </details>
+        <details>
           <summary>How is this different from CrossOver or Whisky?</summary>
-          <p>All three are built on Wine. Paneless costs $25 once, includes Apple's Game Porting Toolkit for DirectX 12 games, and adds the Doctor, so a game that won't start comes with an explanation and a fix rather than a log file.</p>
+          <p>All three are built on Wine. Paneless costs $25 once, includes Apple's Game Porting Toolkit for DirectX 12 games, and adds the Doctor, so a game that won't start comes with an explanation and a suggested fix rather than a log file.</p>
         </details>
         <details>
           <summary>Is my data sent anywhere?</summary>
